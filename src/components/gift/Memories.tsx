@@ -88,12 +88,15 @@ export function Memories({ onAllRevealed }: { onAllRevealed: () => void }) {
                 whileTap={{ scale: 0.97 }}
                 transition={{ duration: 0.5 }}
               >
-                <span className="relative block aspect-[4/5] overflow-hidden rounded-sm bg-night-deep">
+                <span
+                  className="relative block overflow-hidden rounded-sm bg-night-deep"
+                  style={{ aspectRatio: `${memory.width} / ${memory.height}` }}
+                >
                   <img
                     src={memory.src}
                     alt={open ? memory.caption : ""}
-                    width={900}
-                    height={1125}
+                    width={memory.width}
+                    height={memory.height}
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover transition-[filter,transform] duration-1000 ease-out"

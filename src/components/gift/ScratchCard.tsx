@@ -53,7 +53,7 @@ export function ScratchCard({ onRevealed }: { onRevealed: () => void }) {
     ctx.textBaseline = "middle";
     ctx.direction = "rtl";
     ctx.font = "700 21px Tajawal, sans-serif";
-    ctx.fillText(`اكشطي أمنية ${toArabicDigits(gift.year)} ✨`, rect.width / 2, rect.height / 2);
+    ctx.fillText(`اكشطي وعد ${toArabicDigits(gift.year)} ✨`, rect.width / 2, rect.height / 2);
   }, []);
 
   useEffect(() => {
@@ -121,9 +121,9 @@ export function ScratchCard({ onRevealed }: { onRevealed: () => void }) {
       transition={{ duration: 0.7 }}
     >
       <SectionHeading
-        eyebrow="أمنيتي لكِ في العام الجديد"
-        title="بطاقة الأمنية"
-        hint="مرّري إصبعكِ على البطاقة لتكشفي ما أتمناه لكِ"
+        eyebrow="وعد صدق"
+        title="وعدي لكِ"
+        hint="مرّري إصبعكِ على البطاقة لتكشفي وعدي لكِ"
       />
 
       <div className="relative mt-6 overflow-hidden rounded-2xl border-2 border-gold-deep/60 shadow-deep">
@@ -132,7 +132,7 @@ export function ScratchCard({ onRevealed }: { onRevealed: () => void }) {
           animate={revealed ? { scale: [1, 1.04, 1] } : { scale: 1 }}
           transition={{ duration: 0.6 }}
         >
-          <p className="font-letter text-xl leading-loose text-ink">{gift.wish}</p>
+          <p className="font-letter text-xl leading-loose text-ink">{gift.promise}</p>
         </motion.div>
         <motion.canvas
           ref={canvasRef}
@@ -164,7 +164,7 @@ export function ScratchCard({ onRevealed }: { onRevealed: () => void }) {
       {!revealed ? (
         <div className="mt-4 text-center">
           <Button type="button" variant="link" className="h-auto p-0 text-xs text-muted-foreground" onClick={finish}>
-            أو اضغطي هنا لتكشفي الأمنية فوراً
+            أو اضغطي هنا لتكشفي الوعد فوراً
           </Button>
         </div>
       ) : (
